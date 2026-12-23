@@ -130,9 +130,10 @@ function initMiners() {
     );
   }
 
-  state.miners = miners.map((miner) => ({
+  state.miners = miners.map((miner, index) => ({
     ...miner,
-    nonce: 0,
+    startNonce: index * 1000000000,
+    nonce: index * 1000000000,
     attempts: 0,
     rewards: 0,
     lastHash: "",
@@ -293,7 +294,7 @@ function handleSuccess(miner, hash) {
   state.blockHeight += 1;
   state.transactions = buildTransactions();
   state.miners.forEach((entry) => {
-    entry.nonce = 0;
+    entry.nonce = entry.startNonce;
     entry.lastHash = "";
     entry.lastTickAttempts = 0;
   });
