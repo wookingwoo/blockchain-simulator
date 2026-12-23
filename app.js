@@ -311,6 +311,7 @@ function manualAttempt(nextNonce) {
     return;
   }
   miner.nonce = nextNonce;
+  elements.nonceInput.value = miner.nonce;
   miner.attempts += 1;
   state.totalAttempts += 1;
   const hash = computeHash(miner.nonce);
